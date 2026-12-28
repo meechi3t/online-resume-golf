@@ -23,8 +23,8 @@ Built with **Astro**, **TypeScript**, and **Tailwind CSS**. Static, fast, SEO-re
 ├── public/
 │   ├── favicon.svg
 │   ├── robots.txt
-│   ├── resume-placeholder.txt   ← swap in your real resume.pdf
-│   └── (drop og-image.jpg, resume.pdf here)
+│   ├── resume.pdf               ← the public resume
+│   └── (drop og-image.jpg here)
 ├── src/
 │   ├── data/
 │   │   └── content.ts           ← single source of truth for ALL copy

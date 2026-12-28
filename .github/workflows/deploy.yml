@@ -6,11 +6,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Token permissions required by the deploy-pages action.
+# Read-only by default. Only the deploy job can publish.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Only one concurrent deploy at a time.
 concurrency:
@@ -22,19 +20,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Build with Astro
-        uses: withastro/action@v3
+        uses: withastro/action@56781b97402ce0487b7e61ce2cb960c0e2cc5289 # v3
         # Defaults: detects package manager, runs `npm run build`, uploads ./dist as the artifact.
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
